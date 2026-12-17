@@ -20,7 +20,12 @@ export async function createTestUser(): Promise<string> {
     },
     body: JSON.stringify({ email: TEST_EMAIL, password: TEST_PASSWORD, email_confirm: true }),
   })
-  const data = await res.json()
+  let data: { id?: string } = {}
+  try {
+    data = await res.json()
+  } catch {
+    // non-JSON response (e.g. transient HTML error page) — fall through to list lookup
+  }
   if (data.id) return data.id
 
   // User already exists — find them in the list
