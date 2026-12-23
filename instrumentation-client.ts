@@ -18,6 +18,7 @@ Sentry.init({
   ignoreErrors: [
     'Failed to fetch',
     'NetworkError when attempting to fetch resource',
+    'A network error occurred',
     'Load failed',
     'The Internet connection appears to be offline',
     'cancelled',
